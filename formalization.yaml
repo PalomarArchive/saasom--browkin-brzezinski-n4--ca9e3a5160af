@@ -1,0 +1,117 @@
+version: "v0.4"
+result_origin: source-based
+
+project:
+  name: "The sharp four-term Browkin–Brzeziński inequality and failure at slope three"
+  description: >-
+    For a primitive tuple of four nonzero integers summing to zero with no
+    vanishing nonempty proper subsum, let H be the natural logarithm of its
+    maximum absolute entry and P the natural logarithm of the product of
+    distinct primes dividing any entry. We prove unconditionally that for each
+    real η > 0 there is a uniform real C such that H ≤ (3 + η)P + C. No
+    additional exceptional locus is removed. For every real η > 0 and every
+    real M we construct a tuple with H > M and H > (3 − η)P. Moreover H − 3P
+    is unbounded above. The greatest lower bound of the slopes admitting a
+    uniform additive constant is thus three, equivalent to limsup H/P = 3
+    as H tends to infinity. The proof eliminates the exceptional curves in
+    the imported four-term estimate by a logarithmic Wronskian bound and a
+    separate argument for lines. The constants in the upper bound are existential.
+  authors: ["Sigurd Høystad"]
+  responsible_maintainers: ["Sigurd Høystad"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Vojta's conjecture and strong Bombieri–Lang"
+    type: paper
+    relationship: adapts
+    authors: ["OpenAI"]
+    location: "11 December 2026"
+    id: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf"
+    note: >-
+      Arithmetic height inequalities with exceptional sets. We specialize
+      the four-term estimate proved in the accompanying Lean development
+      and rule out its exceptional curves for nondegenerate integer points.
+      The precise imported theorem is identified under related formalizations.
+  - title: "The abc conjecture"
+    type: paper
+    relationship: adapts
+    authors: ["OpenAI"]
+    location: "11 December 2026"
+    id: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf"
+    note: >-
+      The imported height and radical argument uses the ABC machinery.
+      We adapt the Lean sources as part of the four-term proof and
+      identify the projective radical on primitive rational representatives.
+  - title: "Some remarks on the abc-conjecture"
+    authors: ["J. Browkin", "J. Brzeziński"]
+    type: paper
+    relationship: background
+    location: "Mathematics of Computation 62, no. 206 (1994), 931–939"
+    note: >-
+      Source of the n-conjecture and the classical lower bound 2n − 5.
+      We treat n = 4 and also prove unbounded additive excess at the endpoint.
+  - title: "Heights from finite images"
+    type: other
+    relationship: background
+    location: "Unpublished research note, 13 December 2026, pp. 12–15"
+    note: >-
+      Context for the four-term question, cubic examples and logarithmic
+      Wronskian method. The proof uses the imported minimal exception theorem
+      directly and does not require a separate tangent basis hypothesis.
+
+related_formalizations:
+  - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI"
+    relationship: builds-on
+    note: >-
+      The complete 850-module closure of
+      OAI.NumberTheory.Vojta.Unbounded.minimal_four_term_exception is included.
+      Of these, 828 files are byte-identical to upstream and 22 have documented
+      Lean 4.35 compatibility or module header changes. Both lower results use
+      Mathlib alone.
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11J25", "11J97", "11N32"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Gemini Neon", "GPT-6.3 Astra"]
+      framework: "ChatGPT and OpenAI Codex"
+      tool_setup: "Lean 4.35.0, Mathlib, Lake Comparator, Lean kernel and con-ron"
+  notes: >-
+    Under Sigurd Høystad's direction, Gemini Neon and GPT-6.3 Astra (via ChatGPT and OpenAI Codex)
+    contributed to mathematical exploration, Lean proof development, compatibility
+    changes, documentation and verification.
+
+status:
+  scope: >-
+    All four statements of BrowkinN4Challenge.lean are proved in
+    BrowkinN4Solution.lean. The challenge contains isolated statement
+    placeholders for comparison. The solution does not import them.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "BrowkinBrzezinskiN4.browkin_brzezinski_four_upper"
+      file: "BrowkinN4Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "BrowkinBrzezinskiN4.browkin_brzezinski_four_lower"
+      file: "BrowkinN4Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "BrowkinBrzezinskiN4.browkin_brzezinski_four_slope_three_unbounded"
+      file: "BrowkinN4Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "BrowkinBrzezinskiN4.browkin_brzezinski_four_exact_limsup"
+      file: "BrowkinN4Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Local agent review of statement alignment, dependencies, attribution and
+    mechanical verification. No independent human review or priority claim.

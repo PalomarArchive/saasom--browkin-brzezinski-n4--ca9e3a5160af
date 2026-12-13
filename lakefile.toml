@@ -1,0 +1,31 @@
+name = "BrowkinN4"
+version = "1.0.0"
+defaultTargets = ["BrowkinN4Solution", "BrowkinN4Audit"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "OAI"
+globs = ["OAI.+"]
+
+[[lean_lib]]
+name = "BrowkinN4"
+globs = ["BrowkinN4.+"]
+
+[[lean_lib]]
+name = "BrowkinN4Challenge"
+
+[[lean_lib]]
+name = "BrowkinN4Solution"
+
+[[lean_lib]]
+name = "BrowkinN4Compare"
+
+[[lean_lib]]
+name = "BrowkinN4Audit"

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "BrowkinN4Challenge",
+  "solution_module": "BrowkinN4Solution",
+  "theorem_names": [
+    "BrowkinBrzezinskiN4.browkin_brzezinski_four_upper",
+    "BrowkinBrzezinskiN4.browkin_brzezinski_four_lower",
+    "BrowkinBrzezinskiN4.browkin_brzezinski_four_slope_three_unbounded",
+    "BrowkinBrzezinskiN4.browkin_brzezinski_four_exact_limsup"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
